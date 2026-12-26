@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Album poster maker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="wall" aria-label="Poster preview">
+        <div id="stage">
+          <canvas
+            id="view"
+            width="1240"
+            height="1754"
+            role="img"
+            aria-label="Poster preview. Click or drop an image to set the cover."
+          ></canvas>
+          <div id="set" aria-label="Posters in this set"></div>
+        </div>
+      </section>
+      <section id="panel">
+        <h1>Album poster maker</h1>
+        <label>Poster<select id="which"></select></label>
+        <p class="note" id="left"></p>
+        <details class="lab" open>
+          <summary>Look up an album</summary>
+          <form id="lookform">
+            <div class="two">
+              <label>Album name<input id="qalbum" /></label><label>By<input id="qartist" /></label>
+            </div>
+            <div class="row"><button class="main">Search MusicBrainz</button></div>
+          </form>
+          <div id="results"></div>
+          <div id="editionbox" hidden>
+            <label>Edition<select id="edition"></select></label>
+            <div class="row">
+              <button class="main" id="addnew">Add as a new poster</button
+              ><button id="replace">Replace this poster's details</button>
+            </div>
+          </div>
+          <div class="row">
+            <button id="check">Check this poster against 3 databases</button
+            ><button id="forget">Clear saved lookups</button
+            ><button id="undofill" hidden>Undo replace</button>
+          </div>
+          <p class="note" id="lookmsg" role="status"></p>
+          <div id="checks"></div>
+        </details>
+        <div class="lab">
+          Cover art
+          <div class="row">
+            <label class="pick">Choose cover<input type="file" id="cover" accept="image/*" /></label
+            ><button id="uncover">Remove</button>
+          </div>
+          <p class="note" id="cinfo"></p>
+        </div>
+        <div class="two">
+          <label>Album<input id="title" /></label><label>Artist<input id="artist" /></label>
+        </div>
+        <div class="two">
+          <label>Year<input id="year" /></label><label>Release date<input id="date" /></label>
+        </div>
+        <div class="two">
+          <label>Album length<input id="length" /></label><label>Label (optional)<input id="label" /></label>
+        </div>
+        <label>Tracks, one per line<textarea id="tracks" rows="10"></textarea></label>
+        <p class="note">Numbers are added for you. Long lists split into columns.</p>
+        <div class="lab">
+          Swatches
+          <div class="row" id="sw"></div>
+          <div class="row"><button id="repick">Pick from cover again</button></div>
+        </div>
+        <label>Page size, for the whole set<select id="size"></select></label>
+        <div class="lab">
+          Paper colour
+          <div class="row" id="papers"></div>
+        </div>
+        <div class="lab">
+          Spotify code (optional)
+          <div class="row">
+            <label class="pick">Choose code image<input type="file" id="code" accept="image/*" /></label
+            ><button id="uncode">Remove</button>
+          </div>
+          <p class="note">Download it with a white background and black bars.</p>
+        </div>
+        <div class="lab">
+          Export
+          <div class="row">
+            <button class="main" id="pdf">Download PDF</button><button id="png">PNG</button
+            ><button id="all">Whole set as one PDF</button
+            ><button id="zip">Whole set as separate PDFs (ZIP)</button>
+          </div>
+          <p class="note">PDF is best for printing: its text stays sharp at any size. PNG is 300 dpi.</p>
+        </div>
+        <div class="row">
+          <button id="dup">Duplicate poster</button><button id="del">Delete poster</button
+          ><button id="delall">Delete all posters</button><button id="undo" hidden>Undo delete</button>
+        </div>
+        <p class="note" id="msg" role="status"></p>
+        <div class="lab">
+          Move or back up your set
+          <div class="row">
+            <button id="saveset">Save set file</button
+            ><label class="pick"
+              >Open set file<input type="file" id="openset" accept=".json,application/json"
+            /></label>
+          </div>
+          <p class="note">
+            Posters are saved in this browser only. A set file holds them all, covers included. Opening one
+            replaces matching albums and adds the rest.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="lib/jspdf.umd.min.js"></script>
+    <script src="lib/jszip.min.js"></script>
+    <script src="fonts/fonts.js"></script>
+    <script src="databases.js"></script>
+    <script src="app.js"></script>
+    <script src="lookup.js"></script>
+  </body>
+</html>

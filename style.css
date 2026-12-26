@@ -1,0 +1,297 @@
+/* The same files are embedded in the PDF, so page and print match. */
+@font-face {
+  font-family: Montserrat;
+  font-weight: 500;
+  src: url(fonts/montserrat-500.ttf);
+}
+@font-face {
+  font-family: Montserrat;
+  font-weight: 600;
+  src: url(fonts/montserrat-600.ttf);
+}
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-weight: 800;
+  src: url(fonts/sofia-sans-800.ttf);
+}
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#b5402c, #5a1d14);
+  --bg: light-dark(#fff, #1b1413);
+  --ink: light-dark(#241210, #f6e9e5);
+  --soft: light-dark(#6d5450, #c0a5a0);
+  --line: light-dark(#cdbbb7, #5b4642);
+  --btn: light-dark(#241210, #f6e9e5);
+  --btnink: light-dark(#fff, #241210);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    500 16px/1.5 Montserrat,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1 {
+  font:
+    800 40px/1.05 "Sofia Sans Extra Condensed",
+    Impact,
+    sans-serif;
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+.pick {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+button.main {
+  background: var(--btn);
+  color: var(--btnink);
+  border-color: var(--btn);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #e8a33d;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  min-height: 100vh;
+}
+#wall {
+  background: var(--wall);
+  color: #fff;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+#stage {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+#view {
+  display: block;
+  width: min(100%, calc((100vh - 200px) * var(--r, 0.707)));
+  min-width: min(100%, 300px);
+  aspect-ratio: var(--r, 0.707);
+  box-shadow: 0 14px 34px #0006;
+  cursor: pointer;
+}
+#wall.over #view {
+  outline: 4px dashed #fff;
+  outline-offset: 6px;
+}
+#set {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 6px;
+}
+#set button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  width: 64px;
+  height: calc(64px / var(--r, 0.707));
+  opacity: 0.65;
+}
+#set button[aria-pressed="true"] {
+  opacity: 1;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+#set canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#set #add {
+  border: 2px dashed #fff;
+  font-size: 28px;
+  color: #fff;
+  opacity: 1;
+}
+#panel {
+  padding: 28px 24px;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+label,
+.lab {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 14px;
+}
+#panel input:not([type="color"]):not([type="file"]),
+textarea,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+}
+select option {
+  color: #241210;
+  background: #fff;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.note {
+  font-size: 14px;
+  color: var(--soft);
+  margin: 0;
+}
+input[type="color"] {
+  width: 48px;
+  height: 44px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+.pick:focus-within {
+  outline: 3px solid #e8a33d;
+}
+@media (max-width: 860px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #stage {
+    position: static;
+  }
+  #view {
+    width: min(100%, 420px);
+  }
+}
+
+/* Album lookup */
+#lookform {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+#results {
+  display: grid;
+  gap: 6px;
+}
+#results:empty {
+  display: none;
+}
+#results button {
+  text-align: start;
+}
+small {
+  color: var(--soft);
+}
+#editionbox {
+  display: grid;
+  gap: 10px;
+}
+[hidden] {
+  display: none !important;
+}
+#checks {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+#checks:empty {
+  display: none;
+}
+#checks p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#checks ul {
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+}
+#checks a {
+  color: inherit;
+  font-weight: 600;
+}
+details.lab > summary {
+  cursor: pointer;
+  font-size: 16px;
+  padding-block: 8px;
+}
+details.lab > *:not(summary):not([hidden]):not(:empty) {
+  margin-top: 12px;
+}
